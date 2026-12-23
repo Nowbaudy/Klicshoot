@@ -13,6 +13,8 @@ swift build $OPTIONS
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$(swift build $OPTIONS --show-bin-path)/Klicshoot" "$APP/Contents/MacOS/"
+# Retire les infos de débogage, qui contiennent les chemins du Mac de compilation.
+strip -S "$APP/Contents/MacOS/Klicshoot"
 cp Ressources/Info.plist "$APP/Contents/"
 cp Ressources/Klicshoot.icns "$APP/Contents/Resources/"
 
