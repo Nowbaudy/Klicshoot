@@ -2,9 +2,17 @@
 
 Capture d'écran annotée pour la barre des menus de macOS. Tout reste sur le Mac : aucun réseau, aucun compte, aucune télémétrie.
 
-Prérequis : Apple Silicon, macOS 27, Command Line Tools (`xcode-select --install`). Xcode n'est pas nécessaire.
+Il faut un Mac Apple Silicon (M1 ou plus récent) sous macOS 27 ou plus.
 
-## Installer
+## Télécharger
+
+1. Téléchargez le fichier `.dmg` de la [dernière version](https://github.com/Nowbaudy/Klicshoot/releases/latest), ouvrez-le et glissez Klicshoot dans Applications.
+2. Ouvrez Klicshoot. macOS le bloque, car l'app n'est pas validée par Apple : fermez le message, puis passez par **Réglages Système > Confidentialité et sécurité > Ouvrir quand même**.
+3. Autorisez l'enregistrement de l'écran quand Klicshoot le demande, puis relancez-le.
+
+## Compiler soi-même
+
+Prérequis : Command Line Tools (`xcode-select --install`). Xcode n'est pas nécessaire.
 
 ```sh
 ./installer.sh
@@ -12,13 +20,11 @@ Prérequis : Apple Silicon, macOS 27, Command Line Tools (`xcode-select --instal
 
 Le script compile, signe, installe dans `/Applications` et lance l'app. Au premier lancement, autorisez Klicshoot dans **Réglages Système > Confidentialité et sécurité > Enregistrement de l'écran**, puis relancez-le.
 
-### Sur un autre Mac
+Pour créer l'image disque `build/Klicshoot-1.0.dmg` :
 
 ```sh
 ./scripts/dmg.sh
 ```
-
-Crée `build/Klicshoot-1.0.dmg`. L'app n'est pas validée par Apple : au premier lancement, passez par **Réglages Système > Confidentialité et sécurité > Ouvrir quand même**. Les étapes sont dans le DMG.
 
 ## Utiliser
 
@@ -50,3 +56,7 @@ swift test
 - `Sources/Klicshoot` : capture, overlay, réglages.
 - `scripts/certificat.sh` : crée une fois le certificat local « Klicshoot Signature Locale ». Le supprimer du trousseau oblige à redonner l'autorisation d'écran.
 - `scripts/icone.swift` : dessine l'icône.
+
+## Licence
+
+[MIT](LICENSE)
