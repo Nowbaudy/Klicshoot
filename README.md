@@ -2,6 +2,8 @@
 
 Capture d'écran annotée pour la barre des menus de macOS. Tout reste sur le Mac : aucun réseau, aucun compte, aucune télémétrie.
 
+Site : [nowbaudy.github.io/Klicshoot](https://nowbaudy.github.io/Klicshoot/)
+
 ![Une zone sélectionnée et annotée dans Klicshoot, avec la barre d'outils](docs/apercu.png)
 
 Il faut un Mac Apple Silicon (M1 ou plus récent) sous macOS 27 ou plus.
