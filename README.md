@@ -12,6 +12,14 @@ Prérequis : Apple Silicon, macOS 27, Command Line Tools (`xcode-select --instal
 
 Le script compile, signe, installe dans `/Applications` et lance l'app. Au premier lancement, autorisez Klicshoot dans **Réglages Système > Confidentialité et sécurité > Enregistrement de l'écran**, puis relancez-le.
 
+### Sur un autre Mac
+
+```sh
+./scripts/dmg.sh
+```
+
+Crée `build/Klicshoot-1.0.dmg`. L'app n'est pas validée par Apple : au premier lancement, passez par **Réglages Système > Confidentialité et sécurité > Ouvrir quand même**. Les étapes sont dans le DMG.
+
 ## Utiliser
 
 | Action | Raccourci |

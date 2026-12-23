@@ -1,0 +1,13 @@
+INSTALLER KLICSHOOT
+
+Il faut un Mac Apple Silicon (M1 ou plus récent) sous macOS 27 ou plus.
+
+1. Glissez Klicshoot dans le dossier Applications.
+2. Ouvrez Klicshoot depuis Applications. macOS le bloque, car l'app n'est pas
+   validée par Apple : fermez le message, sans la mettre à la corbeille.
+3. Ouvrez Réglages Système > Confidentialité et sécurité, descendez jusqu'à
+   « Sécurité », puis cliquez sur « Ouvrir quand même » pour Klicshoot.
+4. Autorisez l'enregistrement de l'écran quand Klicshoot le demande,
+   puis relancez-le.
+
+L'icône apparaît dans la barre des menus. Raccourci : Cmd+Maj+1.
