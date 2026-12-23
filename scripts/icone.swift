@@ -4,38 +4,53 @@ import AppKit
 let dossier = URL(filePath: CommandLine.arguments[1])
 try FileManager.default.createDirectory(at: dossier, withIntermediateDirectories: true)
 
+func couleur(_ hexa: Int, _ alpha: CGFloat = 1) -> CGColor {
+    CGColor(srgbRed: CGFloat(hexa >> 16 & 255) / 255, green: CGFloat(hexa >> 8 & 255) / 255, blue: CGFloat(hexa & 255) / 255, alpha: alpha)
+}
+
 func dessiner(_ cote: Int) -> Data {
     let ctx = CGContext(data: nil, width: cote, height: cote, bitsPerComponent: 8, bytesPerRow: 0,
                         space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-    ctx.scaleBy(x: CGFloat(cote) / 1024, y: CGFloat(cote) / 1024)
+    let echelle = CGFloat(cote) / 1024
+    ctx.scaleBy(x: echelle, y: echelle)
+    // Les ombres ne suivent pas l'échelle du contexte.
+    func ombre(_ dy: CGFloat, _ flou: CGFloat, _ teinte: CGColor) {
+        ctx.setShadow(offset: CGSize(width: 0, height: dy * echelle), blur: flou * echelle, color: teinte)
+    }
     let fond = CGPath(roundedRect: CGRect(x: 100, y: 100, width: 824, height: 824), cornerWidth: 186, cornerHeight: 186, transform: nil)
     ctx.saveGState()
     ctx.addPath(fond)
     ctx.clip()
-    let teintes = [CGColor(srgbRed: 0.13, green: 0.55, blue: 0.56, alpha: 1), CGColor(srgbRed: 0.05, green: 0.21, blue: 0.33, alpha: 1)]
-    ctx.drawLinearGradient(CGGradient(colorsSpace: nil, colors: teintes as CFArray, locations: nil)!,
-                           start: CGPoint(x: 300, y: 924), end: CGPoint(x: 724, y: 100),
+    ctx.drawLinearGradient(CGGradient(colorsSpace: nil, colors: [couleur(0xC9B8FA), couleur(0x8E78DE)] as CFArray, locations: nil)!,
+                           start: CGPoint(x: 340, y: 924), end: CGPoint(x: 684, y: 100),
                            options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+    // Halo clair en haut à gauche.
+    ctx.drawRadialGradient(CGGradient(colorsSpace: nil, colors: [couleur(0xFFFFFF, 0.32), couleur(0xFFFFFF, 0)] as CFArray, locations: nil)!,
+                           startCenter: CGPoint(x: 330, y: 830), startRadius: 0, endCenter: CGPoint(x: 330, y: 830), endRadius: 560, options: [])
     ctx.restoreGState()
-    // Quatre coins d'une sélection.
-    ctx.setStrokeColor(CGColor(srgbRed: 0.95, green: 0.98, blue: 0.97, alpha: 1))
-    ctx.setLineWidth(46)
+    // Quatre coins très arrondis d'une sélection.
+    ctx.saveGState()
+    ombre(-10, 28, couleur(0x4B3A94, 0.28))
+    ctx.setStrokeColor(couleur(0xFFFFFF))
+    ctx.setLineWidth(50)
     ctx.setLineCap(.round)
-    ctx.setLineJoin(.round)
-    for (x, y, dx, dy) in [(270.0, 270.0, 130.0, 130.0), (754, 270, -130, 130), (270, 754, 130, -130), (754, 754, -130, -130)] {
-        ctx.addLines(between: [CGPoint(x: x + dx, y: y), CGPoint(x: x, y: y), CGPoint(x: x, y: y + dy)])
+    for (x, y, sx, sy) in [(282.0, 282.0, 1.0, 1.0), (742, 282, -1, 1), (282, 742, 1, -1), (742, 742, -1, -1)] {
+        ctx.move(to: CGPoint(x: x + 145 * sx, y: y))
+        ctx.addArc(tangent1End: CGPoint(x: x, y: y), tangent2End: CGPoint(x: x, y: y + 145 * sy), radius: 105)
+        ctx.addLine(to: CGPoint(x: x, y: y + 145 * sy))
     }
     ctx.strokePath()
     // Déclic : un point et trois éclats.
-    ctx.setFillColor(CGColor(srgbRed: 1, green: 0.66, blue: 0.22, alpha: 1))
-    ctx.setStrokeColor(CGColor(srgbRed: 1, green: 0.66, blue: 0.22, alpha: 1))
-    ctx.fillEllipse(in: CGRect(x: 432, y: 432, width: 160, height: 160))
-    ctx.setLineWidth(38)
+    ctx.setFillColor(couleur(0xFFE0B8))
+    ctx.setStrokeColor(couleur(0xFFE0B8))
+    ctx.fillEllipse(in: CGRect(x: 420, y: 412, width: 168, height: 168))
+    ctx.setLineWidth(40)
     for angle in [20.0, 65, 110].map({ $0 * .pi / 180 }) {
-        ctx.move(to: CGPoint(x: 512 + 128 * cos(angle), y: 512 + 128 * sin(angle)))
-        ctx.addLine(to: CGPoint(x: 512 + 188 * cos(angle), y: 512 + 188 * sin(angle)))
+        ctx.move(to: CGPoint(x: 504 + 142 * cos(angle), y: 496 + 142 * sin(angle)))
+        ctx.addLine(to: CGPoint(x: 504 + 190 * cos(angle), y: 496 + 190 * sin(angle)))
     }
     ctx.strokePath()
+    ctx.restoreGState()
     return NSBitmapImageRep(cgImage: ctx.makeImage()!).representation(using: .png, properties: [:])!
 }
 
