@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klicshoot, capture d'écran annotée pour Mac</title>
+<meta name="description" content="Klicshoot capture une zone de l'écran, l'annote et la copie. App gratuite et open source pour la barre des menus de macOS, sans compte ni réseau.">
+<meta property="og:title" content="Klicshoot">
+<meta property="og:description" content="Capture d'écran annotée pour la barre des menus de macOS. Gratuite et open source.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://nowbaudy.github.io/Klicshoot/">
+<meta property="og:image" content="https://nowbaudy.github.io/Klicshoot/apercu.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nowbaudy.github.io/Klicshoot/">
+<link rel="icon" type="image/png" href="icone.png">
+<style>
+:root{color-scheme:light;--encre:#251b47;--lavande:#c9b8fa;--peche:#ffe0b8;--nuit:#2e2258;--lien:#4b3a94}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--encre);font:17px/1.55 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--lien)}
+a:focus-visible{outline:3px solid var(--encre);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:20px;line-height:1.3}
+.bande{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.bande>*{max-width:1120px;margin-inline:auto}
+nav{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
+nav a{color:var(--encre);text-decoration:none;padding-block:10px}
+nav a:hover{text-decoration:underline}
+nav .marque{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-right:auto}
+.accueil{background:var(--lavande);padding-top:16px;padding-bottom:0}
+.titre{display:grid;gap:20px;justify-items:start;padding-block:clamp(36px,5vw,64px)}
+.titre p{font-size:20px;max-width:36em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.bouton{display:inline-block;background:var(--encre);color:#fff;text-decoration:none;font-weight:650;font-size:18px;padding:14px 26px;border-radius:16px}
+.bouton:hover{background:#3b2c70}
+.titre .note{font-size:15px}
+.viseur{position:relative;padding:clamp(12px,2vw,22px);transform:translateY(clamp(20px,4vw,48px));margin-top:calc(-1*clamp(20px,4vw,48px))}
+.viseur img{display:block;width:100%;height:auto;border-radius:14px}
+.viseur i{position:absolute;width:clamp(36px,7vw,84px);aspect-ratio:1;border:clamp(5px,.8vw,9px) solid #fff}
+.viseur i:nth-of-type(1){left:0;top:0;border-width:var(--t) 0 0 var(--t);border-radius:28px 0 0 0}
+.viseur i:nth-of-type(2){right:0;top:0;border-width:var(--t) var(--t) 0 0;border-radius:0 28px 0 0}
+.viseur{--t:clamp(5px,.8vw,9px)}
+.outils{padding-top:clamp(88px,11vw,150px);display:grid;gap:40px}
+.outils ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+.outils li p{margin-top:4px}
+.clavier{background:var(--nuit);color:#fff}
+.clavier>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px 64px}
+.clavier h2+p{margin-top:16px;color:#ded5fb}
+dl div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid #54448d}
+dl div:first-child{padding-top:0}
+dd{white-space:nowrap}
+kbd{display:inline-block;min-width:34px;text-align:center;font:600 16px/1 inherit;font-family:inherit;background:var(--peche);color:var(--encre);padding:9px 10px;border-radius:9px}
+.installer{display:grid;gap:36px}
+.outils>*,.installer>*{width:100%}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+ol p{margin-top:6px}
+.savoir{background:var(--peche)}
+.savoir>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 64px}
+.savoir ul{padding-left:1.1em;display:grid;gap:12px}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px max(5vw,20px)}
+footer span{margin-right:auto}
+@media(max-width:760px){.outils ul,ol,.clavier>div,.savoir>div{grid-template-columns:minmax(0,1fr)}nav .marque{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bande accueil">
+  <nav aria-label="Navigation principale">
+    <a class="marque" href="#haut"><img src="icone.png" alt="" width="44" height="44">Klicshoot</a>
+    <a href="#outils">Outils</a>
+    <a href="#installer">Installer</a>
+    <a href="https://github.com/Nowbaudy/Klicshoot">Code source</a>
+  </nav>
+  <div class="titre" id="haut">
+    <h1>Capturez une zone de l'écran, annotez-la, collez-la</h1>
+    <p>Klicshoot vit dans la barre des menus de votre Mac. Un raccourci fige l'écran, vous entourez l'essentiel, et l'image est prête à coller.</p>
+    <div class="actions">
+      <a class="bouton" href="https://github.com/Nowbaudy/Klicshoot/releases/latest/download/Klicshoot-1.0.dmg">Télécharger pour Mac</a>
+      <span>Gratuit et open source</span>
+    </div>
+    <p class="note">Version 1.0. Mac Apple Silicon (M1 ou plus récent), macOS 27 ou plus.</p>
+  </div>
+  <figure class="viseur"><i></i><i></i>
+    <img src="apercu.png" width="1200" height="720" alt="Klicshoot en cours d'annotation : une flèche et un texte désignent le total d'une réservation, une consigne est surlignée, les coordonnées sont floutées. La barre d'outils est sous la sélection.">
+  </figure>
+</header>
+<main>
+  <section class="bande outils" id="outils">
+    <h2>Six outils, huit couleurs, quatre épaisseurs</h2>
+    <ul>
+      <li><h3>Flèche</h3><p>Pour montrer précisément où regarder.</p></li>
+      <li><h3>Rectangle</h3><p>Pour encadrer un bouton, un montant ou une erreur.</p></li>
+      <li><h3>Trait libre</h3><p>Pour entourer ou souligner à main levée.</p></li>
+      <li><h3>Surligneur</h3><p>Transparent : le texte reste lisible dessous.</p></li>
+      <li><h3>Texte</h3><p>Écrit directement sur l'image, sur plusieurs lignes si besoin.</p></li>
+      <li><h3>Floutage</h3><p>Pour masquer un nom, un numéro ou une adresse.</p></li>
+    </ul>
+  </section>
+  <section class="bande clavier">
+    <div>
+      <div>
+        <h2>Les raccourcis à retenir</h2>
+        <p>Le raccourci de capture se change dans les réglages. Les fichiers PNG vont dans Images/Klicshoot, ou dans le dossier de votre choix.</p>
+      </div>
+      <dl>
+        <div><dt>Capturer</dt><dd><kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>1</kbd></dd></div>
+        <div><dt>Copier et fermer</dt><dd><kbd>⌘</kbd> <kbd>C</kbd></dd></div>
+        <div><dt>Enregistrer en PNG</dt><dd><kbd>⌘</kbd> <kbd>S</kbd></dd></div>
+        <div><dt>Annuler</dt><dd><kbd>⌘</kbd> <kbd>Z</kbd></dd></div>
+        <div><dt>Rétablir</dt><dd><kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>Z</kbd></dd></div>
+        <div><dt>Quitter sans copier</dt><dd><kbd>Échap</kbd></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="bande installer" id="installer">
+    <h2>Installer Klicshoot</h2>
+    <ol>
+      <li><h3>1. Glissez l'app</h3><p>Ouvrez le fichier .dmg téléchargé et glissez Klicshoot dans Applications.</p></li>
+      <li><h3>2. Autorisez l'ouverture</h3><p>macOS bloque le premier lancement, car l'app n'est pas validée par Apple. Fermez le message, puis allez dans Réglages Système &gt; Confidentialité et sécurité &gt; Ouvrir quand même.</p></li>
+      <li><h3>3. Autorisez la capture</h3><p>Acceptez l'enregistrement de l'écran quand Klicshoot le demande, puis relancez l'app.</p></li>
+    </ol>
+    <p>Vous préférez compiler l'app vous-même ? La marche à suivre est dans le <a href="https://github.com/Nowbaudy/Klicshoot#compiler-soi-même">README</a>.</p>
+  </section>
+  <section class="bande savoir">
+    <div>
+      <h2>Vos captures restent sur votre Mac</h2>
+      <ul>
+        <li>Aucun réseau, aucun compte, aucune télémétrie.</li>
+        <li>L'image copiée n'est pas transmise à vos autres appareils par le presse-papiers universel.</li>
+        <li>Le floutage remplace la zone par des moyennes de gros blocs. Pour un mot de passe, mieux vaut ne pas l'inclure dans la capture.</li>
+        <li>Une sélection reste sur un seul écran.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Klicshoot, sous licence <a href="https://github.com/Nowbaudy/Klicshoot/blob/main/LICENSE">MIT</a></span>
+  <a href="https://github.com/Nowbaudy/Klicshoot">Code source</a>
+  <a href="https://github.com/Nowbaudy/Klicshoot/issues">Signaler un problème</a>
+</footer>
+</body>
+</html>
